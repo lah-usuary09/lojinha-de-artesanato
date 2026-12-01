@@ -1,0 +1,186 @@
+<!DOCTYPE html5>
+<html>
+
+<head>
+
+    <title>Minha Loja de Arte</title>
+
+    <!-- Fonte do título -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+
+    <!-- Fonte do restante do site -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400..900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <h1>Lojinha de Artesanato</h1>
+
+    <p class="subtitulo">
+        Materiais Artisticos.
+    </p>
+
+
+    <div id="produtos"></div>
+
+
+    <script>
+
+        class produto {
+
+            constructor(nomeproduto, preco, imagem) {
+
+                this.nome = nomeproduto;
+                this.preco = preco;
+                this.imagem = imagem;
+                this.estoque = 10;
+
+            }
+
+
+            vender() {
+
+                if (this.estoque > 0) {
+
+                    this.estoque = this.estoque - 1;
+
+                    alert(
+                        "Você comprou: " + this.nome +
+                        "\nPreço: R$ " + this.preco.toFixed(2) +
+                        "\nRestam: " + this.estoque + " unidades."
+                    );
+
+                }
+
+                else {
+
+                    alert(
+                        "O produto " +
+                        this.nome +
+                        " está sem estoque!"
+                    );
+
+                }
+
+            }
+
+        }
+
+        let produtos = [
+
+            new produto(
+                "Pincéis",
+                49.40,
+                "pinceis.jpeg"
+            ),
+
+            new produto(
+                "Sketchbook",
+                24.99,
+                "sketchbook.jpeg"
+            ),
+
+            new produto(
+                "Aquarela",
+                35.90,
+                "aquarela.jpeg"
+            ),
+
+            new produto(
+                "Tela para pintura",
+                34.79,
+                "tela.jpeg"
+            ),
+
+            new produto(
+                "Tinta a óleo",
+                89.90,
+                "tinta-oleo.jpeg"
+            ),
+
+            new produto(
+                "Canetas acrílicas",
+                32.30,
+                "canetas-acrilicas.jpeg"
+            ),
+
+            new produto(
+                "Kit de lápis",
+                39.90,
+                "kit-lapis.jpeg"
+            ),
+
+             new produto(
+                "materiais de ceramica",
+                59.99,
+                "materiais-ceramica.jpeg"
+            ),
+
+        ];
+
+        function mostrarProdutos() {
+
+            let areaProdutos =
+                document.getElementById("produtos");
+
+            areaProdutos.innerHTML = "";
+
+
+            produtos.forEach(function(item, indice) {
+
+                areaProdutos.innerHTML += `
+
+                    <div class="produto">
+
+                        <img
+                            src="${item.imagem}"
+                            alt="${item.nome}"
+                        >
+
+                        <h2>
+                            ${item.nome}
+                        </h2>
+
+                        <p class="preco">
+                            R$ ${item.preco.toFixed(2)}
+                        </p>
+
+                        <p class="estoque">
+                            Estoque: ${item.estoque}
+                        </p>
+
+                        <button
+                            onclick="venderProduto(${indice})"
+                        >
+                            Comprar
+                        </button>
+
+                    </div>
+
+                `;
+
+            });
+
+        }
+
+        function venderProduto(indice) {
+
+            produtos[indice].vender();
+
+            mostrarProdutos();
+
+        }
+
+        mostrarProdutos();
+
+    </script>
+
+</body>
+
+</html>
